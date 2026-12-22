@@ -11,7 +11,7 @@ on:
 permissions: { contents: read }
 jobs:
   promote:
-    uses: SM-Forge/deployment-workflows/.github/workflows/promote.yml@81fee735041caae3dfbe269a89225f8aae2d4976 # v1.0.5
+    uses: SM-Forge/deployment-workflows/.github/workflows/promote.yml@8ad4b34617352193d69675c0d57c8bb3ca5539f2 # v1.0.6
     with:
       environment: ${{ inputs.environment }}
       image_digest: ${{ inputs.image_digest }}

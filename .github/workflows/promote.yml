@@ -1,0 +1,21 @@
+name: promote
+# staging: dispatched by the service's release.yml with the image digest.
+# prod: run by hand (Actions → promote → environment=prod); needs a reviewer, copies staging's digest.
+on:
+  workflow_dispatch:
+    inputs:
+      environment: { type: choice, options: [staging, prod], required: true }
+      image_digest: { type: string, default: "", description: "staging only (sha256:…)" }
+      image_tag: { type: string, default: "" }
+      source_commit: { type: string, default: "" }
+permissions: { contents: read }
+jobs:
+  promote:
+    uses: SM-Forge/deployment-workflows/.github/workflows/promote.yml@v1
+    with:
+      environment: ${{ inputs.environment }}
+      image_digest: ${{ inputs.image_digest }}
+      image_tag: ${{ inputs.image_tag }}
+      source_commit: ${{ inputs.source_commit }}
+    secrets:
+      automation-app-private-key: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}

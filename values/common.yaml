@@ -1,0 +1,14 @@
+# Shared by staging and prod. Contract: SM-Forge/charts charts/app/values.yaml. global.* is set by ArgoCD.
+image:
+  repository: ghcr.io/sm-forge/SERVICE   # add-a-service fills this in
+containerPort: 8080
+probes: { path: /health }
+ingress: { enabled: true }
+database: { enabled: false }
+secrets: { enabled: true }              # Infisical /<service> in this env; set false if the folder stays empty
+metrics: { enabled: true }
+resources:
+  requests: { memory: 128Mi }
+  limits: { memory: 256Mi }
+env:
+  LOG_FORMAT: json
